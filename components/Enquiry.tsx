@@ -34,7 +34,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
     const hero = new IntersectionObserver(([e]) => setHeroInView(e.isIntersecting), { threshold: 0.35 });
     const [q, h] = [document.getElementById('quote'), document.getElementById('top')];
     if (q) quote.observe(q);
-    if (h) hero.observe(h);
+    if (h) hero.observe(h); else setHeroInView(false);
     return () => { quote.disconnect(); hero.disconnect(); };
   }, []);
 
@@ -71,7 +71,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
                 {products.filter((p) => items[p.name]).slice(0, 3).map((p) => <img key={p.id} src={p.image} alt="" />)}
               </div>
               <span><strong>{kinds} {kinds === 1 ? 'item' : 'items'}</strong> on your list</span>
-              <a className="btn orange" href="#quote">Get prices</a>
+              <a className="btn orange" href="/#quote">Get prices</a>
             </motion.div>
           ) : (
             <motion.a key="chat" className="dock-chat" initial={{ y: 90 }} animate={{ y: 0 }} exit={{ y: 90 }}

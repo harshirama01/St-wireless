@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { company } from '@/lib/site';
 
-const links = [['#equipment', 'Equipment'], ['#finder', 'Find a system'], ['#projects', 'Projects'], ['#company', 'Company']];
+const links = [['/#equipment', 'Equipment'], ['/#finder', 'Find a system'], ['/#projects', 'Projects'], ['/#company', 'Company'], ['/blog', 'Blog']];
 
 export function Logo() {
   return (
@@ -26,11 +26,11 @@ export default function Header() {
         </span>
       </div></div>
       <header className="header"><div className="wrap">
-        <a className="brand" href="#top"><Logo />Saint Wireless</a>
+        <a className="brand" href="/"><Logo />Saint Wireless</a>
         <button className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
         <nav id="nav" className={open ? 'open' : ''} aria-label="Main" onClick={() => setOpen(false)}>
           {links.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-          <a className="btn navy" href="#quote">Get a quote</a>
+          <a className="btn navy" href="/#quote">Get a quote</a>
         </nav>
       </div></header>
     </>

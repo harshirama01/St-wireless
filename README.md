@@ -19,10 +19,17 @@ Vercel project's environment variables and redeploy, so shared links show the ri
 | Slider words and pictures | `lib/site.ts`, `slides` |
 | Products | `lib/site.ts`, `products` |
 | Projects | `lib/site.ts`, `projects` |
+| Blog articles | `content/blog`, one `.md` file each |
 | Colours and layout | `app/globals.css` (colours are the first line) |
 | Pictures | `public/img`. Keep the same file name and the site picks it up |
 | Turning radio | `public/spin`, 24 frames, `00.webp` to `23.webp` |
 | Logo | `components/Header.tsx`, `Logo`, and `app/icon.svg` |
+
+## Add a blog article
+Copy any file in `content/blog` and rename it. The file name becomes the address, so
+`choosing-an-antenna.md` appears at `/blog/choosing-an-antenna`. Change the settings between the two
+`---` lines, then write the article underneath. `## ` starts a heading and `- ` starts a bullet.
+`products` takes ids from `lib/site.ts` and shows those products beside the article.
 
 The pictures are 3D illustrations, not photos of specific models. If you replace them all with real
 photos, remove the "Pictures are illustrations" sentence in `components/Footer.tsx`.

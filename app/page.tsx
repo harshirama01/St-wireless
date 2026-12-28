@@ -7,6 +7,7 @@ import Finder from '@/components/Finder';
 import Stats from '@/components/Stats';
 import Projects from '@/components/Projects';
 import Company from '@/components/Company';
+import LatestPosts from '@/components/LatestPosts';
 import Quote from '@/components/Quote';
 import Footer from '@/components/Footer';
 
@@ -22,6 +23,7 @@ export default function Home() {
         <Stats />
         <Projects />
         <Company />
+        <LatestPosts />
         <Quote />
       </main>
       <Footer />
